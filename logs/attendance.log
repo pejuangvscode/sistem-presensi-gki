@@ -1,0 +1,76 @@
+2025-10-17 23:05:53 | attendance_system    | INFO     | Attendance system initialized
+2025-10-17 23:05:53 | attendance_system    | INFO     | 🚀 Starting attendance system...
+2025-10-17 23:05:53 | attendance_system    | INFO     | Initializing face processing components...
+2025-10-17 23:05:53 | attendance_system    | WARNING  | ⚠️  No face embeddings found in database
+2025-10-17 23:05:53 | attendance_system    | INFO     | ✅ Face processing initialized successfully
+2025-10-17 23:05:53 | attendance_system    | INFO     | ============================================================
+2025-10-17 23:05:53 | attendance_system    | INFO     | SISTEM PRESENSI GKI KARAWACI - STARTING
+2025-10-17 23:05:53 | attendance_system    | INFO     | ============================================================
+2025-10-17 23:05:53 | attendance_system    | INFO     | CONFIG | config_file: config/config.yaml
+2025-10-17 23:05:53 | attendance_system    | INFO     | CONFIG | model_path: models/mobilefacenet_pretrained.pth
+2025-10-17 23:05:53 | attendance_system    | INFO     | CONFIG | database_path: data/attendance.db
+2025-10-17 23:05:53 | attendance_system    | INFO     | CONFIG | camera_source: 0
+2025-10-17 23:05:53 | attendance_system    | INFO     | CONFIG | recognition_threshold: 0.6
+2025-10-17 23:05:53 | attendance_system    | INFO     | CONFIG | device: cpu
+2025-10-17 23:05:53 | attendance_system    | INFO     | ------------------------------------------------------------
+2025-10-17 23:05:54 | attendance_system    | INFO     | CAMERA | OPENED | Resolution: 640x480
+2025-10-17 23:05:54 | attendance_system    | INFO     | ✅ Attendance system started successfully
+2025-10-17 23:05:55 | attendance_system    | ERROR    | ERROR | extract_face_embedding | RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x32768 and 512x128)
+2025-10-17 23:05:55 | attendance_system    | INFO     | UNKNOWN_FACE | frames: 15 | tracking_id: 0 | saved_to: data/unknown_faces/unknown_20251017_230555_0
+2025-10-17 23:05:56 | attendance_system    | INFO     | Received signal 15, shutting down...
+2025-10-17 23:05:56 | attendance_system    | INFO     | 🛑 Stopping attendance system...
+2025-10-17 23:05:56 | attendance_system    | INFO     | CAMERA | CLOSED
+2025-10-17 23:05:56 | attendance_system    | INFO     | ------------------------------------------------------------
+2025-10-17 23:05:56 | attendance_system    | INFO     | SISTEM PRESENSI GKI KARAWACI - STOPPING
+2025-10-17 23:05:56 | attendance_system    | INFO     | ============================================================
+2025-10-17 23:07:17 | attendance_system    | INFO     | Attendance system initialized
+2025-10-17 23:07:17 | attendance_system    | INFO     | 🚀 Starting attendance system...
+2025-10-17 23:07:17 | attendance_system    | INFO     | Initializing face processing components...
+2025-10-17 23:07:17 | attendance_system    | WARNING  | ⚠️  No face embeddings found in database
+2025-10-17 23:07:17 | attendance_system    | INFO     | ✅ Face processing initialized successfully
+2025-10-17 23:07:17 | attendance_system    | INFO     | ============================================================
+2025-10-17 23:07:17 | attendance_system    | INFO     | SISTEM PRESENSI GKI KARAWACI - STARTING
+2025-10-17 23:07:17 | attendance_system    | INFO     | ============================================================
+2025-10-17 23:07:17 | attendance_system    | INFO     | CONFIG | config_file: config/config.yaml
+2025-10-17 23:07:17 | attendance_system    | INFO     | CONFIG | model_path: models/mobilefacenet_pretrained.pth
+2025-10-17 23:07:17 | attendance_system    | INFO     | CONFIG | database_path: data/attendance.db
+2025-10-17 23:07:17 | attendance_system    | INFO     | CONFIG | camera_source: 0
+2025-10-17 23:07:17 | attendance_system    | INFO     | CONFIG | recognition_threshold: 0.6
+2025-10-17 23:07:17 | attendance_system    | INFO     | CONFIG | device: cpu
+2025-10-17 23:07:17 | attendance_system    | INFO     | ------------------------------------------------------------
+2025-10-17 23:07:17 | attendance_system    | INFO     | CAMERA | OPENED | Resolution: 640x480
+2025-10-17 23:07:17 | attendance_system    | INFO     | ✅ Attendance system started successfully
+2025-10-17 23:07:18 | attendance_system    | ERROR    | ERROR | extract_face_embedding | RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x32768 and 512x128)
+2025-10-17 23:07:18 | attendance_system    | INFO     | UNKNOWN_FACE | frames: 15 | tracking_id: 0 | saved_to: data/unknown_faces/unknown_20251017_230718_0
+2025-10-17 23:07:45 | attendance_system    | INFO     | Received signal 2, shutting down...
+2025-10-17 23:07:45 | attendance_system    | INFO     | 🛑 Stopping attendance system...
+2025-10-17 23:07:45 | attendance_system    | INFO     | CAMERA | CLOSED
+2025-10-17 23:07:45 | attendance_system    | INFO     | ------------------------------------------------------------
+2025-10-17 23:07:45 | attendance_system    | INFO     | SISTEM PRESENSI GKI KARAWACI - STOPPING
+2025-10-17 23:07:45 | attendance_system    | INFO     | ============================================================
+2025-10-17 23:16:04 | attendance_system    | INFO     | Attendance system initialized
+2025-10-17 23:16:04 | attendance_system    | INFO     | 🚀 Starting attendance system...
+2025-10-17 23:16:04 | attendance_system    | INFO     | Initializing face processing components...
+2025-10-17 23:16:04 | attendance_system    | WARNING  | ⚠️  No face embeddings found in database
+2025-10-17 23:16:04 | attendance_system    | INFO     | ✅ Face processing initialized successfully
+2025-10-17 23:16:04 | attendance_system    | INFO     | ============================================================
+2025-10-17 23:16:04 | attendance_system    | INFO     | SISTEM PRESENSI GKI KARAWACI - STARTING
+2025-10-17 23:16:04 | attendance_system    | INFO     | ============================================================
+2025-10-17 23:16:04 | attendance_system    | INFO     | CONFIG | config_file: config/config.yaml
+2025-10-17 23:16:04 | attendance_system    | INFO     | CONFIG | model_path: models/mobilefacenet_pretrained.pth
+2025-10-17 23:16:04 | attendance_system    | INFO     | CONFIG | database_path: data/attendance.db
+2025-10-17 23:16:04 | attendance_system    | INFO     | CONFIG | camera_source: 0
+2025-10-17 23:16:04 | attendance_system    | INFO     | CONFIG | recognition_threshold: 0.6
+2025-10-17 23:16:04 | attendance_system    | INFO     | CONFIG | device: cpu
+2025-10-17 23:16:04 | attendance_system    | INFO     | ------------------------------------------------------------
+2025-10-17 23:16:04 | attendance_system    | INFO     | CAMERA | OPENED | Resolution: 640x480
+2025-10-17 23:16:04 | attendance_system    | INFO     | ✅ Attendance system started successfully
+2025-10-17 23:16:06 | attendance_system    | ERROR    | ERROR | extract_face_embedding | RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x32768 and 512x128)
+2025-10-17 23:16:06 | attendance_system    | INFO     | UNKNOWN_FACE | frames: 15 | tracking_id: 0 | saved_to: data/unknown_faces/unknown_20251017_231606_0
+2025-10-17 23:16:12 | attendance_system    | ERROR    | ERROR | extract_face_embedding | RuntimeError: mat1 and mat2 shapes cannot be multiplied (1x32768 and 512x128)
+2025-10-17 23:16:12 | attendance_system    | INFO     | UNKNOWN_FACE | frames: 15 | tracking_id: 1 | saved_to: data/unknown_faces/unknown_20251017_231612_1
+2025-10-17 23:16:35 | attendance_system    | INFO     | 📸 Screenshot saved: screenshot_20251017_231635.jpg
+2025-10-17 23:16:36 | attendance_system    | INFO     | CAMERA | CLOSED
+2025-10-17 23:16:36 | attendance_system    | INFO     | ------------------------------------------------------------
+2025-10-17 23:16:36 | attendance_system    | INFO     | SISTEM PRESENSI GKI KARAWACI - STOPPING
+2025-10-17 23:16:36 | attendance_system    | INFO     | ============================================================

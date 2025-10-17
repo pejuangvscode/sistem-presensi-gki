@@ -1,0 +1,113 @@
+# Konfigurasi Sistem Presensi GKI Karawaci
+# =========================================
+
+# Model Configuration
+model:
+  mobilefacenet:
+    embedding_size: 128
+    pretrained_url: "https://github.com/deepinsight/insightface/releases/download/v0.0/mobilefacenet-res2net.onnx"
+    local_path: "models/mobilefacenet_pretrained.pth"
+    threshold: 0.6
+  
+  face_detection:
+    type: "mtcnn"  # Options: haar, mtcnn, retinaface
+    min_face_size: 40
+    confidence_threshold: 0.9
+    nms_threshold: 0.5
+
+# Camera Configuration  
+camera:
+  source: 0  # 0 for default camera, or path to video file
+  width: 640
+  height: 480
+  fps: 30
+  flip: false
+
+# Face Recognition Settings
+recognition:
+  similarity_threshold: 0.6
+  max_faces_per_frame: 5
+  face_detection_interval: 1  # Process every N frames
+  
+# Unknown Face Collection
+unknown_face_collection:
+  enabled: true
+  frames_to_collect: 15
+  max_tracking_distance: 100  # pixels
+  tracking_timeout: 10  # seconds
+  auto_save: true
+
+# Attendance Settings
+attendance:
+  cooldown_minutes: 60  # Minimum time between attendance marks
+  working_hours:
+    start: "07:00"
+    end: "21:00"
+  auto_export: true
+  export_format: "csv"  # csv, json, excel
+
+# Database Configuration
+database:
+  type: "sqlite"  # sqlite, json
+  path: "data/attendance.db"
+  backup_enabled: true
+  backup_interval_hours: 24
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file_path: "logs/attendance.log"
+  max_file_size_mb: 10
+  backup_count: 5
+  console_output: true
+
+# Performance Settings
+performance:
+  raspberry_pi_mode: false  # Enable optimizations for Raspberry Pi
+  use_gpu: true  # Use CUDA if available
+  max_cpu_threads: 4
+  frame_skip: 1  # Skip frames for better performance
+  
+# UI Settings
+ui:
+  window_title: "Sistem Presensi GKI Karawaci"
+  show_confidence: true
+  show_fps: true
+  font_scale: 0.6
+  box_colors:
+    known_present: [0, 255, 0]     # Green
+    known_cooldown: [0, 165, 255]  # Orange  
+    unknown: [0, 0, 255]           # Red
+    collecting: [255, 255, 0]      # Yellow
+
+# Alert Settings
+alerts:
+  sound_enabled: true
+  sound_files:
+    attendance_marked: "sounds/success.wav"
+    unknown_detected: "sounds/alert.wav"
+  
+# Export Settings
+export:
+  daily_reports: true
+  report_time: "18:00"
+  email_reports: false
+  email_settings:
+    smtp_server: ""
+    smtp_port: 587
+    username: ""
+    password: ""
+    recipients: []
+
+# Church Specific Settings
+church:
+  name: "GKI Karawaci"
+  address: "Karawaci, Tangerang"
+  admin_contact: "admin@gki-karawaci.org"
+  services:
+    - name: "Ibadah Pagi I"
+      time: "07:00"
+    - name: "Ibadah Pagi II" 
+      time: "09:30"
+    - name: "Ibadah Sore"
+      time: "17:00"
