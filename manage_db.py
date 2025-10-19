@@ -10,7 +10,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 from datetime import datetime, timedelta
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 
 # Add project root to path
 project_root = Path(__file__).parent
@@ -58,8 +58,8 @@ class DatabaseManager:
             )
             self.face_model.eval()
             
-            # Initialize face detector
-            self.face_detector = FaceDetectorFactory.create_detector('haar')
+            # Initialize face detector with more sensitive parameters
+            self.face_detector = FaceDetectorFactory.create_detector('haar', min_face_size=20)
             
             # Image preprocessing
             self.transform = transforms.Compose([
@@ -70,6 +70,84 @@ class DatabaseManager:
             ])
             
             print("✓ Face processing initialized")
+    
+    def _preprocess_face_advanced(self, face_img: np.ndarray) -> Optional[np.ndarray]:
+        """Advanced face preprocessing (SAME as main.py for consistency)"""
+        try:
+            if face_img.size == 0:
+                return None
+            
+            # Ensure minimum face size
+            if face_img.shape[0] < 40 or face_img.shape[1] < 40:
+                return None
+            
+            # Convert to RGB if needed
+            if len(face_img.shape) == 3 and face_img.shape[2] == 3:
+                face_rgb = cv2.cvtColor(face_img, cv2.COLOR_BGR2RGB)
+            else:
+                face_rgb = face_img
+            
+            # Multi-step enhancement for better feature extraction
+            
+            # Step 1: CLAHE for adaptive contrast enhancement
+            if len(face_rgb.shape) == 3:
+                face_yuv = cv2.cvtColor(face_rgb, cv2.COLOR_RGB2YUV)
+                clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8,8))
+                face_yuv[:,:,0] = clahe.apply(face_yuv[:,:,0])
+                face_enhanced = cv2.cvtColor(face_yuv, cv2.COLOR_YUV2RGB)
+            else:
+                face_enhanced = face_rgb
+            
+            # Step 2: Resize with high-quality interpolation
+            face_resized = cv2.resize(face_enhanced, (112, 112), interpolation=cv2.INTER_LANCZOS4)
+            
+            # Step 3: Gentle denoising while preserving features
+            face_denoised = cv2.bilateralFilter(face_resized, 5, 20, 20)
+            
+            # Step 4: Normalize illumination
+            face_normalized = self._normalize_illumination(face_denoised)
+            
+            # Ensure proper data type and range
+            face_final = np.clip(face_normalized, 0, 255).astype(np.uint8)
+            
+            return face_final
+            
+        except Exception as e:
+            print(f"Error in preprocessing: {e}")
+            return None
+
+    def _normalize_illumination(self, face_img: np.ndarray) -> np.ndarray:
+        """Normalize illumination to reduce lighting variations"""
+        try:
+            if len(face_img.shape) == 3:
+                # Convert to LAB color space for better illumination handling
+                lab = cv2.cvtColor(face_img, cv2.COLOR_RGB2LAB)
+                
+                # Apply illumination normalization to L channel
+                l_channel = lab[:,:,0].astype(np.float32)
+                
+                # Gaussian blur to estimate illumination
+                illumination = cv2.GaussianBlur(l_channel, (0, 0), sigmaX=face_img.shape[0]/4)
+                
+                # Normalize
+                normalized_l = l_channel - illumination + np.mean(illumination)
+                
+                # Clip to valid range
+                normalized_l = np.clip(normalized_l, 0, 255)
+                
+                # Replace L channel
+                lab[:,:,0] = normalized_l.astype(np.uint8)
+                
+                # Convert back to RGB
+                normalized_face = cv2.cvtColor(lab, cv2.COLOR_LAB2RGB)
+                
+                return normalized_face
+            else:
+                return face_img
+                
+        except Exception as e:
+            print(f"Illumination normalization failed: {e}")
+            return face_img
     
     def add_person(self, name: str, email: str = None, phone: str = None,
                    department: str = None, position: str = None) -> int:
@@ -162,8 +240,17 @@ class DatabaseManager:
                         print(f"⚠️  Could not load image: {img_path}")
                         continue
                     
-                    # Detect face
+                    # Detect face with preprocessing
                     faces = self.face_detector.detect(img)
+                    
+                    # If no face detected, try with different preprocessing
+                    if len(faces) == 0:
+                        # Try with histogram equalization for better contrast
+                        gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+                        clahe = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8,8))
+                        enhanced = clahe.apply(gray)
+                        enhanced_bgr = cv2.cvtColor(enhanced, cv2.COLOR_GRAY2BGR)
+                        faces = self.face_detector.detect(enhanced_bgr)
                     
                     if len(faces) == 0:
                         print(f"⚠️  No face detected in: {img_path.name}")
@@ -177,8 +264,14 @@ class DatabaseManager:
                     x, y, w, h = faces[0]
                     face_img = img[y:y+h, x:x+w]
                     
+                    # Apply SAME preprocessing as main.py for consistency
+                    processed_face = self._preprocess_face_advanced(face_img)
+                    if processed_face is None:
+                        print(f"❌ Failed to preprocess: {img_path.name}")
+                        continue
+                    
                     # Extract embedding
-                    face_tensor = self.transform(face_img).unsqueeze(0).to(self.device)
+                    face_tensor = self.transform(processed_face).unsqueeze(0).to(self.device)
                     
                     with torch.no_grad():
                         embedding = self.face_model.get_embedding(face_tensor, normalize=True)

@@ -284,14 +284,14 @@ class AttendanceDatabase:
         with self.get_connection() as conn:
             cursor = conn.cursor()
             
-            cursor.execute('''
-                INSERT INTO attendance 
-                (person_id, confidence, detection_method, location, image_path, notes)
-                VALUES (?, ?, ?, ?, ?, ?)
-            ''', (person_id, confidence, detection_method, location, image_path, notes))
-            
-            attendance_id = cursor.lastrowid
-            return attendance_id
+        cursor.execute('''
+            INSERT INTO attendance 
+            (person_id, confidence, detection_method, location, image_path, notes)
+            VALUES (?, ?, ?, ?, ?, ?)
+        ''', (person_id, float(confidence), detection_method, location, image_path, notes))
+        
+        attendance_id = cursor.lastrowid
+        return attendance_id
     
     def get_attendance_records(self, start_date: datetime = None,
                               end_date: datetime = None,

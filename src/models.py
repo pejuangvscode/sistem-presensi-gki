@@ -100,8 +100,8 @@ class MobileFaceNet(nn.Module):
             nn.PReLU(512)
         )
         
-        # Global depthwise convolution (GAP replacement)
-        self.conv4 = nn.Conv2d(512, 512, (7, 7), 1, 0, groups=512, bias=False)
+        # Global Average Pooling (more robust than fixed-size conv)
+        self.global_pool = nn.AdaptiveAvgPool2d((1, 1))
         self.bn4 = nn.BatchNorm2d(512)
         
         # Final embedding layer
@@ -122,15 +122,15 @@ class MobileFaceNet(nn.Module):
         # Feature extraction
         x = self.conv1(x)           # (B, 64, 56, 56)
         x = self.conv2(x)           # (B, 64, 56, 56)
-        x = self.bottlenecks(x)     # (B, 128, 7, 7)
-        x = self.conv3(x)           # (B, 512, 7, 7)
+        x = self.bottlenecks(x)     # (B, 128, H, W) - flexible spatial size
+        x = self.conv3(x)           # (B, 512, H, W)
         
-        # Global features
-        x = self.conv4(x)           # (B, 512, 1, 1)
+        # Global features with adaptive pooling
+        x = self.global_pool(x)     # (B, 512, 1, 1) - guaranteed size
         x = self.bn4(x)
         
         # Flatten and get embedding
-        x = x.view(x.size(0), -1)   # (B, 512)
+        x = x.view(x.size(0), -1)   # (B, 512) - always 512 features now
         x = self.dropout(x)
         x = self.linear(x)          # (B, embedding_size)
         x = self.bn5(x)
@@ -168,20 +168,39 @@ class MobileFaceNet(nn.Module):
 
 def create_mobilefacenet(embedding_size: int = 128, 
                         pretrained: Optional[str] = None,
-                        device: str = 'cpu') -> MobileFaceNet:
+                        device: str = 'cpu',
+                        use_persistent_weights: bool = True) -> MobileFaceNet:
     """
-    Create MobileFaceNet model
+    Create MobileFaceNet model with optional persistent weights
     
     Args:
         embedding_size: Size of face embedding vector
         pretrained: Path to pretrained weights
         device: Device to load model on
+        use_persistent_weights: Whether to use persistent model weights
         
     Returns:
         MobileFaceNet model
     """
     model = MobileFaceNet(embedding_size=embedding_size)
     
+    # Try to load from persistent weights first
+    if use_persistent_weights and not pretrained:
+        import os
+        persistent_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 
+                                     "models", "mobilefacenet_weights.pth")
+        
+        if os.path.exists(persistent_path):
+            try:
+                state_dict = torch.load(persistent_path, map_location=device)
+                model.load_state_dict(state_dict, strict=False)
+                print(f"✓ Loaded persistent weights from: {persistent_path}")
+                model.to(device)
+                return model
+            except Exception as e:
+                print(f"⚠️  Failed to load persistent weights: {e}")
+    
+    # Load from pretrained path
     if pretrained:
         try:
             checkpoint = torch.load(pretrained, map_location=device)
@@ -203,6 +222,13 @@ def create_mobilefacenet(embedding_size: int = 128,
         except Exception as e:
             print(f"⚠️  Failed to load pretrained weights: {e}")
             print("Using randomly initialized weights")
+    
+    # If no weights loaded, use deterministic initialization
+    if not pretrained and (not use_persistent_weights or 
+                          not os.path.exists(os.path.join(os.path.dirname(os.path.dirname(__file__)), 
+                                                         "models", "mobilefacenet_weights.pth"))):
+        print("⚠️  Using randomly initialized weights - embeddings will be inconsistent!")
+        print("   Run 'python model_persistence.py' to create persistent weights")
     
     model.to(device)
     return model

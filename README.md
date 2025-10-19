@@ -1,6 +1,45 @@
 # 🏛️ Sistem Presensi GKI Karawaci
 
-Sistem presensi otomatis menggunakan teknologi face recognition yang dirancang khusus untuk GKI Karawaci. Sistem ini menggunakan deep learning model MobileFaceNet untuk pengenalan wajah yang akurat dan cepat.
+# 🏛️ Sistem Presensi GKI Karawaci
+
+Sistem presensi otomatis menggunakan teknologi face recognition untuk GKI Karawaci.
+
+## 🚀 Quick Start
+
+### Setup Otomatis (Direkomendasikan)
+```bash
+# Clone/download project
+cd sistem-presensi-gki
+
+# Jalankan setup otomatis
+./setup.sh
+
+# Quick start setelah setup
+./quick_start.sh
+```
+
+### Setup Manual
+```bash
+# 1. Buat virtual environment
+python3 -m venv venv
+source venv/bin/activate
+
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Setup model weights (PENTING!)
+python model_persistence.py
+
+# 4. Inisialisasi database
+python create_database.py
+
+# 5. Jalankan sistem
+python main.py
+```
+
+## 📖 Dokumentasi Lengkap
+
+📋 **[BACA DOKUMENTASI LENGKAP](DOKUMENTASI.md)** - Panduan detail penggunaan sistem Sistem ini menggunakan deep learning model MobileFaceNet untuk pengenalan wajah yang akurat dan cepat.
 
 ## ✨ Fitur Utama
 

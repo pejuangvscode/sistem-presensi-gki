@@ -1,0 +1,4 @@
+Model created: 2025-10-18 13:13:55.171552
+Model type: MobileFaceNet
+Embedding size: 128
+Model file: mobilefacenet_weights.pth

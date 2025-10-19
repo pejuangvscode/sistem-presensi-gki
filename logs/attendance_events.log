@@ -1,4 +1,3 @@
-2025-10-17 23:05:55 | {"event_type": "unknown_face", "num_frames": 15, "tracking_id": "0", "save_location": "data/unknown_faces/unknown_20251017_230555_0", "timestamp": "2025-10-17T23:05:55.962492"}
-2025-10-17 23:07:18 | {"event_type": "unknown_face", "num_frames": 15, "tracking_id": "0", "save_location": "data/unknown_faces/unknown_20251017_230718_0", "timestamp": "2025-10-17T23:07:18.579083"}
-2025-10-17 23:16:06 | {"event_type": "unknown_face", "num_frames": 15, "tracking_id": "0", "save_location": "data/unknown_faces/unknown_20251017_231606_0", "timestamp": "2025-10-17T23:16:06.362641"}
-2025-10-17 23:16:12 | {"event_type": "unknown_face", "num_frames": 15, "tracking_id": "1", "save_location": "data/unknown_faces/unknown_20251017_231612_1", "timestamp": "2025-10-17T23:16:12.819191"}
+2025-10-19 19:44:25 | {"event_type": "unknown_face", "num_frames": 15, "tracking_id": "0", "save_location": "data/unknown_faces/unknown_20251019_194425_0", "timestamp": "2025-10-19T19:44:25.728837"}
+2025-10-19 19:44:54 | {"event_type": "unknown_face", "num_frames": 15, "tracking_id": "0", "save_location": "data/unknown_faces/unknown_20251019_194454_0", "timestamp": "2025-10-19T19:44:54.825348"}
+2025-10-19 19:46:13 | {"event_type": "unknown_face", "num_frames": 15, "tracking_id": "0", "save_location": "data/unknown_faces/unknown_20251019_194613_0", "timestamp": "2025-10-19T19:46:13.446481"}

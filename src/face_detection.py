@@ -58,11 +58,11 @@ class BaseFaceDetector(ABC):
 class HaarCascadeDetector(BaseFaceDetector):
     """OpenCV Haar Cascade face detector"""
     
-    def __init__(self, min_face_size: int = 40, scale_factor: float = 1.1, 
-                 min_neighbors: int = 5):
+    def __init__(self, min_face_size: int = 20, scale_factor: float = 1.05, 
+                 min_neighbors: int = 3):
         self.min_face_size = min_face_size
-        self.scale_factor = scale_factor
-        self.min_neighbors = min_neighbors
+        self.scale_factor = scale_factor  # Smaller scale factor for better detection
+        self.min_neighbors = min_neighbors  # Lower threshold for more sensitivity
         
         # Load cascade classifier
         cascade_path = cv2.data.haarcascades + 'haarcascade_frontalface_default.xml'

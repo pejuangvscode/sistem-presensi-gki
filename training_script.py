@@ -1,12 +1,6 @@
 """
-Script Training MobileFaceNet untuk Face Recognition
-Ini adalah script referensi untuk training model dari scratch atau fine-tuning.
-
-CATATAN: Training membutuhkan dataset besar (ribuan gambar dari ratusan orang)
-Untuk GKI Karawaci, Anda bisa:
-1. Gunakan pre-trained model
-2. Fine-tune dengan data jemaat
-3. Train dari scratch (butuh dataset besar)
+Model Persistence Script - Create Consistent Model Weights
+Membuat dan menyimpan model weights yang konsisten untuk face recognition
 """
 
 import torch
